@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">OMER<span>.</span>ABRAHAM</div>
+      <div class="nav-links">
+        <a href="#skills">skills</a>
+        <a href="#experience">experience</a>
+        <a href="#work">work</a>
+        <a href="#contact">contact</a>
+      </div>
+      <button class="nav-cta" onclick="openChat()">Ask the AI</button>
+    </div>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="hero-eyebrow">{{ site.hero_eyebrow }}</div>
+    <h1>{{ site.name }}</h1>
+    <p class="hero-sub">{{ site.hero_sub }}</p>
+
+    <div class="query-card">
+      <div class="query-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="query-body">{% for kind, text in site.query_line %}{% if kind == 'kw' %}<span class="q-kw">{{ text }}</span>{% elif kind == 'str' %}<span class="q-str">{{ text }}</span>{% else %}{{ text }}{% endif %}{% endfor %}</div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="openChat()">Ask Omer's AI →</button>
+      <a class="btn btn-ghost" href="mailto:{{ site.email }}">Email me</a>
+      <a class="btn btn-ghost" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="eyebrow">// core_skills</div>
+      <h2 class="section-title">What I work with day to day</h2>
+      <div class="skills-grid">
+        {% for skill in skills %}
+        <div class="skill-card">
+          <h3>{{ skill.title }}</h3>
+          <p>{{ skill.body }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="eyebrow">// experience</div>
+      <h2 class="section-title">Where I've built it</h2>
+      <div class="timeline">
+        {% for job in experience %}
+        <div class="tl-item">
+          <div class="tl-date">{{ job.date }}</div>
+          <div>
+            <p class="tl-role">{{ job.role }}</p>
+            <p class="tl-company">{{ job.company }}</p>
+            <ul class="tl-list">
+              {% for bullet in job.bullets %}
+              <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="eyebrow">// selected_work</div>
+      <h2 class="section-title">A few problems worth describing</h2>
+      <div class="work-grid">
+        {% for item in work %}
+        <div class="work-card">
+          <span class="work-tag">{{ item.tag }}</span>
+          <h3>{{ item.title }}</h3>
+          {% for label, text in item.lines %}
+          <p class="work-line"><b>{{ label }}</b>{{ text }}</p>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">// background</div>
+      <h2 class="section-title">Education &amp; focus areas</h2>
+      <div class="bg-grid">
+        <div class="bg-block">
+          <h3>Education</h3>
+          {% for entry in education %}
+          <div class="bg-entry">
+            <p class="t">{{ entry.title }}</p>
+            <p class="d">{{ entry.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="bg-block">
+          <h3>Ongoing focus areas</h3>
+          {% for entry in focus_areas %}
+          <div class="bg-entry">
+            <p class="t">{{ entry.title }}</p>
+            <p class="d">{{ entry.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer wrap" id="contact">
+    <div class="eyebrow">// contact</div>
+    <div class="footer-row">
+      <h2 class="section-title" style="margin-bottom:0;">Let's talk data</h2>
+      <div class="contact-pills">
+        <a class="pill" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="pill" href="tel:{{ site.phone }}">{{ site.phone_display }}</a>
+        <a class="pill" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="#" onclick="openChat(); return false;">Ask the AI</a>
+      </div>
+    </div>
+    <p class="footer-note">{{ site.location }} · the chat above is an AI assistant answering from this page's content — it may occasionally get details wrong.</p>
+  </footer>
+
+  <button class="chat-fab" id="chatFab" onclick="openChat()" aria-label="Open chat about Omer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0F1115" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+  </button>
+
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="Ask about Omer">
+    <div class="chat-head">
+      <div class="chat-head-title">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="chat-head-text">omer@portfolio:~$ chat</span>
+      </div>
+      <button class="chat-close" onclick="closeChat()" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-sub">AI assistant, answers from Omer's profile · ask in English or Hebrew</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Ask about his experience, skills…" onkeydown="if(event.key==='Enter') sendMessage();">
+      <button class="chat-send" id="chatSend" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+<script>
+  // The system prompt and the actual Anthropic API call now live server-side
+  // in /api/chat.js, so the API key is never exposed to visitors.
+  let chatHistory = [];
+  let chatOpen = false;
+
+  function openChat(){
+    chatOpen = true;
+    document.getElementById('chatPanel').classList.add('open');
+    document.getElementById('chatFab').style.display = 'none';
+    if(chatHistory.length === 0){
+      appendMessage('assistant', "Hi! Ask me anything about Omer's experience, skills, or projects. (אפשר גם בעברית)", false);
+    }
+    setTimeout(() => document.getElementById('chatInput').focus(), 150);
+  }
+  function closeChat(){
+    chatOpen = false;
+    document.getElementById('chatPanel').classList.remove('open');
+    document.getElementById('chatFab').style.display = 'flex';
+  }
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && chatOpen) closeChat(); });
+
+  function appendMessage(role, text, addToHistory = true){
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    const escaped = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+    const withBold = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    div.innerHTML = withBold;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    if(addToHistory) chatHistory.push({ role, content: text });
+  }
+
+  function showTyping(){
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg assistant typing';
+    div.id = 'typingIndicator';
+    div.textContent = 'thinking…';
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+  function hideTyping(){
+    const t = document.getElementById('typingIndicator');
+    if(t) t.remove();
+  }
+
+  async function sendMessage(){
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('chatSend');
+    const text = input.value.trim();
+    if(!text) return;
+
+    appendMessage('user', text);
+    input.value = '';
+    input.disabled = true;
+    sendBtn.disabled = true;
+    showTyping();
+
+    try{
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await response.json();
+      hideTyping();
+
+      const textBlocks = (data.content || []).filter(b => b.type === 'text').map(b => b.text);
+      const reply = textBlocks.join('\n').trim();
+
+      if(reply){
+        appendMessage('assistant', reply);
+      } else {
+        appendMessage('assistant', "Sorry, I couldn't put together an answer just now — try asking again, or email Omer directly at omerabr93@gmail.com.", false);
+      }
+    } catch(err){
+      hideTyping();
+      appendMessage('assistant', "Something went wrong reaching Omer's assistant. Please try again in a moment, or email omerabr93@gmail.com.", false);
+    } finally {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+</script>
+{% endblock %}
